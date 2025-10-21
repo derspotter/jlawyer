@@ -1,0 +1,33 @@
+version: '3.1'
+
+services:
+
+    db:
+        image: mariadb-jlawyer:latest
+        restart: always
+        volumes:
+            - /var/docker_data/j-lawyer-db/:/var/lib/mysql
+        environment:
+            MYSQL_ROOT_PASSWORD: mysql
+            MYSQL_DATABASE: jlawyerdb
+            MYSQL_USER: jlawyer
+            MYSQL_PASSWORD: jlawyer
+        healthcheck:
+            test: mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD
+            interval: 10s
+            timeout: 10s
+            retries: 3
+
+    server:
+        image: jlawyerorg/jlawyer-srv:latest
+        restart: always
+        volumes:
+            - jlawyer_data:/opt/jboss/j-lawyer-data
+        ports:
+            - 8000:8080
+        depends_on:
+            - "db"
+
+# Declare named volumes here
+volumes:
+  jlawyer_data:

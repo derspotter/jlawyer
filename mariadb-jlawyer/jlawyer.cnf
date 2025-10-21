@@ -1,0 +1,22 @@
+[client]
+default-character-set = utf8mb4
+
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld]
+# UTF-8 character set (compatible with j-lawyer's utf8 expectations)
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+init_connect = 'SET NAMES utf8mb4'
+
+# Allow connections from Docker network
+bind-address = 0.0.0.0
+
+# Conservative memory settings for 4-8GB systems
+innodb_buffer_pool_size = 256M
+innodb_log_file_size = 64M
+innodb_log_buffer_size = 8M
+
+# Disable performance schema to save memory
+performance_schema = OFF
